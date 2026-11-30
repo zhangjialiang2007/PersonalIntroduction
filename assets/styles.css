@@ -332,35 +332,114 @@ button { cursor: pointer; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 28px;
+  margin-top: 30px;
 }
 .cred-card {
-  padding: 22px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 26px;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(150deg, #131b27, #0f151e);
+  background: linear-gradient(158deg, #141d29, #0e141d);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+/* 卡片顶部一条渐隐的强调色细线，做视觉起点 */
+.cred-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff9a62a6 28%, #ff9a6233 62%, transparent);
+}
+.cred-card:hover {
+  transform: translateY(-3px);
+  border-color: #46566d;
+  box-shadow: 0 20px 44px -26px #000;
 }
 /* 专利清单较长，单独占满一行 */
 .cred-card-wide { grid-column: 1 / -1; }
-.cred-label { margin: 0 0 12px; font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--accent); }
-.cred-title { margin: 0 0 7px; font-size: 15px; font-weight: 700; color: var(--text); }
-.cred-meta { margin: 0; font-size: 12px; line-height: 1.8; color: var(--muted); }
-.cred-list {
-  margin: 0;
-  padding-left: 17px;
-  display: grid;
-  gap: 8px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: #c9d4e0;
+
+/* 卡头：图标 + 中英文标签 */
+.cred-head { display: flex; align-items: center; gap: 14px; }
+.cred-icon {
+  flex: none;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border: 1px solid #ff9a6240;
+  border-radius: 12px;
+  background: #ff9a6214;
+  color: var(--accent);
 }
-.cred-list li::marker { color: var(--accent); }
-/* 宽卡里的专利排两列，避免一行过长 */
-.cred-card-wide .cred-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
-@media (max-width: 640px) {
+.cred-icon svg { width: 20px; height: 20px; }
+.cred-label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--text); }
+.cred-sub { margin: 5px 0 0; font-size: 9.5px; letter-spacing: .16em; color: #6f7d8f; }
+
+/* 职称：名称 + 等级标签，逐行分隔 */
+.cred-rows { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.cred-rows li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #1e2938;
+  border-radius: 10px;
+  background: #0e151e;
+  transition: border-color .18s ease, background .18s ease;
+}
+.cred-rows li:hover { border-color: #ff9a6259; background: #131c27; }
+.cred-rows-name { font-size: 13.5px; font-weight: 600; color: #d5dee8; }
+.cred-badge {
+  flex: none;
+  padding: 3px 8px;
+  border: 1px solid #1e3b4a;
+  border-radius: 999px;
+  background: #0f222c;
+  color: #9fd3de;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* 参编标准：左侧强调竖线的引文样式，内容在卡片内垂直居中 */
+.cred-quote {
+  margin: auto 0;
+  padding: 6px 0 6px 16px;
+  border-left: 2px solid #ff9a6280;
+}
+.cred-title { margin: 0 0 9px; font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--text); }
+.cred-meta { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--muted); }
+
+/* 专利：编号芯片 + 名称，宽卡内两列 */
+.patent-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.patent-list li {
+  display: flex;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid #1e2938;
+  border-radius: 10px;
+  background: #0e151e;
+  transition: border-color .18s ease, background .18s ease;
+}
+.patent-list li:hover { border-color: #ff9a6259; background: #131c27; }
+.patent-no {
+  flex: none;
+  padding-top: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.patent-name { font-size: 13px; line-height: 1.65; color: #c9d4e0; }
+
+@media (max-width: 860px) {
   .creds-grid { grid-template-columns: minmax(0, 1fr); }
-  .cred-card { padding: 18px; }
-  .cred-card-wide .cred-list { grid-template-columns: minmax(0, 1fr); }
+  .patent-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .cred-card { padding: 20px; gap: 16px; }
+  .cred-icon { width: 38px; height: 38px; }
+  .cred-rows-name { font-size: 13px; }
 }
 
 /* ============================ 分享 ============================ */
