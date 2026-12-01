@@ -18,8 +18,8 @@
   let works = [];
   let category = '全部';
 
-  /* 筛选按钮的显示顺序：数字孪生项目排在 AI 之前 */
-  const CATEGORY_ORDER = ['渲染及编辑器', '数字孪生项目', 'AI'];
+  /* 筛选按钮的显示顺序：数字孪生项目排在点云处理之前，AI 排最后 */
+  const CATEGORY_ORDER = ['渲染及编辑器', '数字孪生项目', '点云处理', 'AI'];
 
   /* 相对路径（含中文文件名）与 http(s) 外链放行，挡掉 javascript: 等协议 */
   const safeUrl = (value) => {
