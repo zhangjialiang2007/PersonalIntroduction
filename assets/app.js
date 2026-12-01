@@ -18,6 +18,9 @@
   let works = [];
   let category = '全部';
 
+  /* 筛选按钮的显示顺序：数字孪生项目排在 AI 之前 */
+  const CATEGORY_ORDER = ['渲染及编辑器', '数字孪生项目', 'AI'];
+
   /* 相对路径（含中文文件名）与 http(s) 外链放行，挡掉 javascript: 等协议 */
   const safeUrl = (value) => {
     if (typeof value !== 'string' || !value.trim()) return '';
@@ -112,8 +115,13 @@
 
   /* ---------- 分类筛选按钮 ---------- */
   function renderFilters() {
-    // 分类按数据中首次出现的顺序排列，新增分类无需改代码
-    const categories = [...new Set(works.map((work) => work.category).filter(Boolean))];
+    // 分类按钮顺序：优先按 CATEGORY_ORDER，未列出的分类仍按数据中出现顺序排在后面
+    const rank = (name) => {
+      const index = CATEGORY_ORDER.indexOf(name);
+      return index < 0 ? CATEGORY_ORDER.length : index;
+    };
+    const categories = [...new Set(works.map((work) => work.category).filter(Boolean))]
+      .sort((a, b) => rank(a) - rank(b));
     ['全部', ...categories].forEach((name) => {
       const chip = el('button', 'chip', name);
       chip.type = 'button';
