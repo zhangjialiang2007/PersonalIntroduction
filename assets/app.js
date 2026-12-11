@@ -34,6 +34,10 @@
 
   const isBvid = (value) => /^BV[0-9A-Za-z]{10}$/.test(value || '');
 
+  /* 作品可属于多个分类：category 既支持字符串也支持数组 */
+  const categoriesOf = (work) =>
+    (Array.isArray(work.category) ? work.category : [work.category]).filter(Boolean);
+
   /* 小工具：建元素 */
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -51,6 +55,7 @@
     btn.addEventListener('click', () => openDetail(work));
 
     const thumb = el('div', 'thumb');
+    const categories = categoriesOf(work);
     const cover = safeUrl(work.cover);
     if (cover) {
       const img = el('img');
@@ -60,10 +65,10 @@
       img.addEventListener('error', () => img.remove()); // 图挂了就回落到渐变占位
       thumb.append(img);
     } else {
-      thumb.append(el('span', 'initial', (work.category || work.title || '·').slice(0, 1)));
+      thumb.append(el('span', 'initial', (categories[0] || work.title || '·').slice(0, 1)));
     }
     thumb.append(
-      el('span', 'corner', work.category || '作品'),
+      el('span', 'corner', categories.join(' / ') || '作品'),
       el('span', 'play', '▶')
     );
     if (work.duration) thumb.append(el('span', 'duration', work.duration));
@@ -88,10 +93,16 @@
     const term = search.value.trim().toLowerCase();
 
     const list = works.filter((work) => {
-      const inCategory = category === '全部' || work.category === category;
+      const inCategory = category === '全部' || categoriesOf(work).includes(category);
       if (!inCategory) return false;
       if (!term) return true;
-      const haystack = [work.title, work.summary, work.description, work.category, ...(work.tags || [])]
+      const haystack = [
+        work.title,
+        work.summary,
+        work.description,
+        ...categoriesOf(work),
+        ...(work.tags || []),
+      ]
         .join(' ')
         .toLowerCase();
       return haystack.includes(term);
@@ -120,7 +131,7 @@
       const index = CATEGORY_ORDER.indexOf(name);
       return index < 0 ? CATEGORY_ORDER.length : index;
     };
-    const categories = [...new Set(works.map((work) => work.category).filter(Boolean))]
+    const categories = [...new Set(works.flatMap(categoriesOf))]
       .sort((a, b) => rank(a) - rank(b));
     ['全部', ...categories].forEach((name) => {
       const chip = el('button', 'chip', name);
@@ -144,7 +155,7 @@
 
   /* ---------- 详情弹窗 ---------- */
   function openDetail(work) {
-    $('detail-category').textContent = [work.category, work.duration && `时长 ${work.duration}`]
+    $('detail-category').textContent = [categoriesOf(work).join(' / '), work.duration && `时长 ${work.duration}`]
       .filter(Boolean)
       .join(' · ');
     $('detail-title').textContent = work.title || '';
@@ -233,7 +244,7 @@
       works = data.filter((work) => work && work.id && work.title);
       $('stat-works').textContent = String(works.length).padStart(2, '0');
       $('stat-categories').textContent = String(
-        new Set(works.map((work) => work.category).filter(Boolean)).size
+        new Set(works.flatMap(categoriesOf)).size
       ).padStart(2, '0');
       renderFilters();
     })

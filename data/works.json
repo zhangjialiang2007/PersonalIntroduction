@@ -126,6 +126,20 @@
     "links": []
   },
   {
+    "id": "park-agent",
+    "title": "园区智能体",
+    "category": ["数字孪生项目", "AI"],
+    "summary": "",
+    "description": "",
+    "tags": [],
+    "cover": "data/园区智能体.png",
+    "bvid": "",
+    "video": "data/园区智能体.mp4",
+    "duration": "",
+    "date": "",
+    "links": []
+  },
+  {
     "id": "point-cloud",
     "title": "PointCloud",
     "category": "点云处理",
