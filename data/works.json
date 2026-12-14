@@ -84,6 +84,20 @@
     "links": []
   },
   {
+    "id": "sandbox",
+    "title": "沙箱",
+    "category": "AI",
+    "summary": "",
+    "description": "",
+    "tags": [],
+    "cover": "data/沙箱.png",
+    "bvid": "",
+    "video": "data/沙箱.mp4",
+    "duration": "",
+    "date": "",
+    "links": []
+  },
+  {
     "id": "southwest-oilfield",
     "title": "西南油气田",
     "category": "数字孪生项目",
