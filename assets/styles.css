@@ -408,6 +408,8 @@ button { cursor: pointer; }
 }
 .cred-title { margin: 0 0 9px; font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--text); }
 .cred-meta { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--muted); }
+/* 参编标准多于一项时，条目之间留出间距 */
+.cred-quote p + .cred-title { margin-top: 16px; }
 
 /* 专利：编号芯片 + 名称，宽卡内两列 */
 .patent-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
