@@ -98,6 +98,20 @@
     "links": []
   },
   {
+    "id": "sugon",
+    "title": "曙光",
+    "category": "AI",
+    "summary": "",
+    "description": "",
+    "tags": [],
+    "cover": "data/曙光.jpg",
+    "bvid": "",
+    "video": "data/曙光.mp4",
+    "duration": "",
+    "date": "",
+    "links": []
+  },
+  {
     "id": "southwest-oilfield",
     "title": "西南油气田",
     "category": "数字孪生项目",
