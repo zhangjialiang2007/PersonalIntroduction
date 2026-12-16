@@ -121,6 +121,9 @@ button { cursor: pointer; }
   font-weight: 500;
   color: #c9d4e0;
 }
+/* 简介内联外链：如 Token 用量截图，用强调色区分可点击 */
+.lead-list .lead-link { color: var(--accent); font-weight: 600; }
+.lead-list .lead-link:hover { text-decoration: underline; }
 @media (max-width: 640px) {
   .lead-list { padding-left: 14px; gap: 9px; }
   .lead-list div { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
